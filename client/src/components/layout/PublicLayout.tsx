@@ -1,3 +1,4 @@
+import { AnalyticsConsent } from "@/components/AnalyticsConsent";
 import { Link, useLocation } from "wouter";
 import { Menu, X, Phone, Mail, MapPin } from "lucide-react";
 import { useState, type MouseEvent } from "react";
@@ -205,6 +206,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
           
           <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400">
             <p>&copy; ВладОПТ. Все права защищены.</p>
+            <AnalyticsConsent />
             <a href="/admin" className="hover:text-slate-200 transition-colors">
               Вход для персонала
             </a>

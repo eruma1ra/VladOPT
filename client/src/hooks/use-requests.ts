@@ -1,3 +1,4 @@
+import { recordRequest } from "@/lib/metrika";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, buildUrl } from "@/lib/api";
 import { type Request, type InsertRequest } from "@shared/schema";
@@ -25,7 +26,10 @@ export function useCreateRequest() {
       if (!res.ok) throw new Error("Failed to submit request");
       return await res.json();
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: [api.requests.list.path] }),
+    onSuccess: () => {
+      recordRequest();
+      return queryClient.invalidateQueries({ queryKey: [api.requests.list.path] });
+    },
   });
 }
 
